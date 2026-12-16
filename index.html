@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi Misa Viva — La Misa paso a paso para niños de 5 a 12 años</title>
 <meta name="description" content="Mi Misa Viva es la guía paso a paso que explica la Misa a los niños de 5 a 12 años en su idioma: qué pasa en cada parte, qué responder, qué hacer.">
+<!-- PIXEL-META: inserir snippet aqui -->
 <style>
   :root{
     --crema:#fbf6ec;
@@ -319,6 +320,32 @@
   </nav>
   <p>Mi Misa Viva — material digital en PDF</p>
 </footer>
+
+<script>
+// Rastreio por criativo — Mi Misa Viva
+// Lê utm_content da URL (valores das campanhas: c1, c2, c5; se faltar,
+// usa utm_campaign) e reescreve o parâmetro "sck" de TODOS os links de
+// checkout da Cakto para sck=<valor>. Sem UTM na URL, os links mantêm
+// sck=pagina-de-vendas.
+// Decisão (2026-12-16): as UTMs NÃO são propagadas como parâmetros
+// extras nos links de checkout — a aceitação delas pela Cakto não foi
+// verificada e o sck já carrega a identificação do criativo.
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var origem = params.get('utm_content') || params.get('utm_campaign');
+  if (!origem) return;
+  origem = origem.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 50);
+  if (!origem) return;
+  var links = document.querySelectorAll('a[href*="pay.cakto.com.br"]');
+  for (var i = 0; i < links.length; i++) {
+    try {
+      var url = new URL(links[i].href);
+      url.searchParams.set('sck', origem);
+      links[i].href = url.toString();
+    } catch (e) { /* mantém o link original */ }
+  }
+})();
+</script>
 
 </body>
 </html>
