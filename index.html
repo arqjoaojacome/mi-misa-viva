@@ -1,0 +1,279 @@
+<!--
+  MI MISA VIVA — Página de ventas (lista para publicar)
+
+  ANTES DE PUBLICAR — 2 cosas por completar:
+  1) Reemplaza TODAS las apariciones de  https://pay.cakto.com.br/7z7f4io_1481841?sck=pagina-de-vendas
+     por el enlace de checkout de Cakto (buscar y reemplazar).
+  2) Completa en el pie de página los enlaces marcados [PREENCHER]:
+     política de privacidad, términos de uso y correo de soporte.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Misa Viva — La Misa paso a paso para niños de 5 a 12 años</title>
+<meta name="description" content="Mi Misa Viva es la guía paso a paso que explica la Misa a los niños de 5 a 12 años en su idioma: qué pasa en cada parte, qué responder, qué hacer.">
+<style>
+  :root{
+    --crema:#fbf6ec;
+    --crema-2:#f4ead6;
+    --tinta:#33302a;
+    --tinta-suave:#5c564c;
+    --dorado:#b98a3e;
+    --dorado-oscuro:#96690f;
+    --vino:#7a3b2e;
+    --blanco:#fffdf8;
+    --linea:#e3d5ba;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--crema);
+    color:var(--tinta);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .fita{
+    background:var(--vino);
+    color:#fdf6e9;
+    text-align:center;
+    font-size:15px;
+    font-weight:600;
+    padding:10px 16px;
+    line-height:1.4;
+  }
+  .fita s{opacity:.75;font-weight:400}
+  main{max-width:680px;margin:0 auto;padding:0 20px}
+  section{padding:36px 0 8px}
+  h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:#2b2721}
+  h1{font-size:32px;font-weight:700;text-align:center;margin:8px 0 18px}
+  h2{font-size:25px;font-weight:700;text-align:center;margin-bottom:20px}
+  h2::after{
+    content:"";display:block;width:56px;height:3px;border-radius:2px;
+    background:var(--dorado);margin:12px auto 0;
+  }
+  p{margin-bottom:16px}
+  .marca{
+    text-align:center;font-family:Georgia,serif;font-size:15px;
+    letter-spacing:.28em;text-transform:uppercase;color:var(--dorado-oscuro);
+    margin-top:34px;font-weight:700;
+  }
+  .sub{font-size:18px;text-align:center;color:var(--tinta-suave);max-width:560px;margin:0 auto}
+  .sub strong{color:var(--tinta)}
+  .dor p{font-size:17.5px}
+  ul.aprendera{list-style:none}
+  ul.aprendera li{
+    background:var(--blanco);border:1px solid var(--linea);border-radius:12px;
+    padding:14px 16px 14px 44px;margin-bottom:10px;position:relative;
+  }
+  ul.aprendera li::before{
+    content:"✓";position:absolute;left:16px;top:13px;
+    color:var(--dorado-oscuro);font-weight:700;
+  }
+  .modulo,.presente{
+    background:var(--blanco);border:1px solid var(--linea);border-radius:12px;
+    padding:16px 18px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;
+  }
+  .numero{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+    background:var(--crema-2);color:var(--dorado-oscuro);
+    font-family:Georgia,serif;font-weight:700;font-size:17px;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .modulo p,.presente p{margin:0}
+  .presente .valor{color:var(--dorado-oscuro);font-weight:600;white-space:nowrap}
+  .nota{
+    background:var(--crema-2);border-radius:12px;padding:18px 20px;margin-top:18px;
+  }
+  .nota p{margin:0}
+  .oferta{
+    background:var(--blanco);border:2px solid var(--dorado);border-radius:16px;
+    padding:24px 20px;margin-top:8px;
+  }
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  td{padding:10px 4px;border-bottom:1px solid var(--linea);vertical-align:top}
+  td.precio{text-align:right;white-space:nowrap;font-weight:600;padding-left:12px}
+  tr.total td{border-bottom:none;border-top:2px solid var(--linea);font-weight:700;padding-top:14px}
+  tr.hoy td{border-bottom:none;font-size:19px;padding-top:4px}
+  tr.hoy td.precio{color:var(--vino);font-size:24px;font-family:Georgia,serif}
+  .oferta .detalle{text-align:center;color:var(--tinta-suave);font-size:15.5px;margin:16px 0 0}
+  .cta{
+    display:block;text-align:center;text-decoration:none;
+    background:var(--vino);color:#fff;font-weight:700;font-size:16px;line-height:1.35;
+    padding:16px 14px;border-radius:12px;margin:26px auto 0;max-width:520px;
+    box-shadow:0 3px 10px rgba(122,59,46,.25);
+  }
+  .cta:active{transform:translateY(1px)}
+  .bajo-cta{text-align:center;color:var(--tinta-suave);font-size:14.5px;margin-top:12px}
+  .garantia{
+    display:flex;gap:16px;align-items:flex-start;
+    background:var(--blanco);border:1px solid var(--linea);border-radius:12px;
+    padding:20px;margin-top:8px;
+  }
+  .sello{
+    flex:0 0 auto;width:64px;height:64px;border-radius:50%;
+    border:2px dashed var(--dorado);color:var(--dorado-oscuro);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:Georgia,serif;line-height:1.05;text-align:center;
+  }
+  .sello b{font-size:22px}
+  .sello span{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .garantia p{margin:0}
+  details{
+    background:var(--blanco);border:1px solid var(--linea);border-radius:12px;
+    padding:16px 18px;margin-bottom:10px;
+  }
+  summary{font-weight:700;cursor:pointer;list-style:none;position:relative;padding-right:28px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:2px;top:-2px;font-size:22px;color:var(--dorado-oscuro)}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 0;color:var(--tinta-suave)}
+  .cierre p{font-size:18.5px;text-align:center;max-width:560px;margin:0 auto 8px}
+  footer{
+    margin-top:48px;border-top:1px solid var(--linea);
+    padding:28px 20px 40px;text-align:center;color:var(--tinta-suave);font-size:14px;
+  }
+  footer .honesto{max-width:520px;margin:0 auto 16px;font-style:italic}
+  footer nav{margin-bottom:10px}
+  footer a{color:var(--tinta-suave)}
+  .pendiente{background:#f7e3a1;color:#6b5410;padding:1px 6px;border-radius:4px;font-weight:600}
+  @media (min-width:720px){
+    body{font-size:18px}
+    h1{font-size:40px}
+    h2{font-size:28px}
+    section{padding:44px 0 10px}
+  }
+</style>
+</head>
+<body>
+
+<div class="fita">Hoy: guía completa + 4 presentes — de <s>US$ 49,90</s> por US$ 9,90</div>
+
+<main>
+
+  <p class="marca">Mi Misa Viva</p>
+  <h1>Tu hijo va a Misa todos los domingos… pero no sabe lo que está pasando ahí dentro.</h1>
+  <p class="sub"><strong>Mi Misa Viva</strong> es la guía paso a paso que explica la Misa a los niños de 5 a 12 años en su idioma: qué pasa en cada parte, qué responder, qué hacer — con una ficha imprimible para seguir la celebración con el lápiz en la mano.</p>
+
+  <section class="dor">
+    <p>Llega el domingo. Tu hijo se sienta, mira el techo, mueve los pies, pregunta cuánto falta. Sale por la puerta y, si le preguntas qué pasó en la Misa, no sabe qué decirte.</p>
+    <p>No es falta de fe. No es que "no le guste". Es que <strong>nadie le explicó la Misa paso a paso</strong>: qué significa lo que el sacerdote hace, por qué nos ponemos de pie o nos arrodillamos, qué está diciendo Jesús en cada momento.</p>
+    <p>Un niño que no entiende, se aburre. Y un niño que se aburre cada domingo, semana tras semana, aprende sin que nadie se lo enseñe que la Misa es "eso aburrido de los grandes". La buena noticia: la Misa no es aburrida. Solo necesita que alguien se la cuente en su idioma — y ese alguien, con la ayuda de esta guía, puedes ser tú.</p>
+  </section>
+
+  <section>
+    <h2>Lo que tu hijo aprenderá</h2>
+    <ul class="aprendera">
+      <li>Por qué vamos a Misa el domingo y cómo prepararse desde casa.</li>
+      <li>Qué pasa en cada parte de la Misa, en el orden verdadero de la celebración.</li>
+      <li>Las respuestas que le tocan decir ("Y con tu espíritu", "Amén", "Demos gracias a Dios") y qué significan.</li>
+      <li>Qué sucede en la consagración y por qué es el momento más grande de la fe.</li>
+      <li>Cómo acercarse a la Comunión con reverencia — y qué hacer mientras se prepara para su Primera Comunión.</li>
+      <li>Cómo llevar la Misa a la semana: una obra buena, una oración en familia, un agradecimiento cada domingo.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Los 6 módulos</h2>
+    <div class="modulo"><div class="numero">1</div><p><strong>Antes de la Misa — Llegar y prepararse.</strong> La casa de Dios, el agua bendita, la señal de la cruz bien hecha y el silencio que prepara.</p></div>
+    <div class="modulo"><div class="numero">2</div><p><strong>Ritos iniciales.</strong> La entrada, el saludo, el pedido de perdón, el Gloria y la oración colecta.</p></div>
+    <div class="modulo"><div class="numero">3</div><p><strong>Liturgia de la Palabra.</strong> Las lecturas, el salmo, el Evangelio, la homilía, el Credo y las peticiones.</p></div>
+    <div class="modulo"><div class="numero">4</div><p><strong>Liturgia Eucarística y preparación para la Comunión.</strong> Las ofrendas, el Santo, la consagración, el Padre Nuestro y la paz: el corazón de la Misa.</p></div>
+    <div class="modulo"><div class="numero">5</div><p><strong>Comunión.</strong> Cómo recibir a Jesús, el "Amén" que es una profesión de fe y la acción de gracias.</p></div>
+    <div class="modulo"><div class="numero">6</div><p><strong>Ritos finales y vivir el domingo.</strong> La bendición, el envío ("Pueden ir en paz") y el domingo en casa.</p></div>
+    <div class="nota">
+      <p><strong>Cada módulo trae su ficha imprimible propia</strong> — actividades, preguntas, verdadero o falso, dibujos para completar — y el <strong>guion padre/hijo</strong>: una pregunta antes de la Misa, una durante y una después. Un módulo por domingo: en seis semanas, tu hijo recorre la Misa entera.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Los 4 presentes</h2>
+    <p style="text-align:center;color:var(--tinta-suave);margin-top:-8px">Incluidos hoy, sin costo adicional</p>
+    <div class="presente"><div class="numero">1</div><p><strong>Actividades imprimibles para el domingo</strong> <span class="valor">(valor US$ 9,90)</span> — sopa de letras de la Misa, laberinto de la iglesia, colorear y completar, dominó de las partes de la Misa.</p></div>
+    <div class="presente"><div class="numero">2</div><p><strong>Preguntas padre/hijo para conversar de la Misa</strong> <span class="valor">(valor US$ 7,90)</span> — 18 preguntas para la sobremesa del domingo, organizadas por módulo.</p></div>
+    <div class="presente"><div class="numero">3</div><p><strong>Carta a Jesús</strong> <span class="valor">(valor US$ 5,90)</span> — modelo guiado para que tu hijo le escriba su primera carta a Jesús, con versión especial de Primera Comunión.</p></div>
+    <div class="presente"><div class="numero">4</div><p><strong>Libro sorpresa: "Los amigos de Jesús en la Misa"</strong> <span class="valor">(valor US$ 6,30)</span> — un mini-libro imprimible donde seis santos que fueron niños y jóvenes acompañan a tu hijo en cada parte de la Misa.</p></div>
+  </section>
+
+  <section>
+    <div class="oferta">
+      <table>
+        <tr><td>Mi Misa Viva — guía completa, 6 módulos con fichas</td><td class="precio">US$ 19,90</td></tr>
+        <tr><td>Presente 1 — Actividades imprimibles</td><td class="precio">US$ 9,90</td></tr>
+        <tr><td>Presente 2 — Preguntas padre/hijo</td><td class="precio">US$ 7,90</td></tr>
+        <tr><td>Presente 3 — Carta a Jesús</td><td class="precio">US$ 5,90</td></tr>
+        <tr><td>Presente 4 — Libro sorpresa</td><td class="precio">US$ 6,30</td></tr>
+        <tr class="total"><td>Total</td><td class="precio">US$ 49,90</td></tr>
+        <tr class="hoy"><td><strong>Hoy, pago único</strong></td><td class="precio">US$ 9,90</td></tr>
+      </table>
+      <p class="detalle">Material digital en PDF, para imprimir en casa las veces que necesites. Acceso inmediato después del pago. Sin suscripción, sin pagos mensuales.</p>
+      <a class="cta" href="https://pay.cakto.com.br/7z7f4io_1481841?sck=pagina-de-vendas">QUIERO LA GUÍA DE MI HIJO&nbsp;→</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="garantia">
+      <div class="sello"><b>7</b><span>días</span></div>
+      <p><strong>7 días de garantía incondicional.</strong> Descarga el material, imprímelo y úsalo con tu hijo. Si sientes que no les ayuda, escríbenos dentro de los 7 días y te devolvemos el pago completo. Sin preguntas incómodas.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>1. ¿Es un material digital o un libro físico?</summary>
+      <p>Es digital, en PDF imprimible. Lo descargas y lo imprimes en casa, completo o por módulos, las veces que lo necesites.</p>
+    </details>
+    <details>
+      <summary>2. ¿Cómo y cuándo recibo el material?</summary>
+      <p>Al confirmar el pago, recibes el acceso por correo electrónico de forma inmediata, con el enlace de descarga de la guía, las fichas y los 4 presentes.</p>
+    </details>
+    <details>
+      <summary>3. ¿Para qué edad es?</summary>
+      <p>Está pensado para niños de 5 a 12 años. Los más pequeños lo recorren con más ayuda de los padres (y pueden responder las fichas dibujando); los mayores pueden leer las explicaciones por su cuenta.</p>
+    </details>
+    <details>
+      <summary>4. ¿Sirve para preparar la Primera Comunión?</summary>
+      <p>Sí. La guía explica la Misa entera y el módulo de la Comunión prepara al niño para acercarse con reverencia; el presente "Carta a Jesús" trae una versión especial para quien se prepara a su Primera Comunión. Es un apoyo para la familia: no reemplaza la catequesis de tu parroquia.</p>
+    </details>
+    <details>
+      <summary>5. ¿Lo puedo usar en la catequesis?</summary>
+      <p>Sí. Catequistas y agentes de pastoral pueden usar las fichas como apoyo de sus encuentros. Para uso con tu grupo, escríbenos y te contamos las condiciones.</p>
+    </details>
+    <details>
+      <summary>6. ¿Cuál es la garantía?</summary>
+      <p>7 días de garantía incondicional: si el material no ayuda a tu familia, escríbenos dentro de ese plazo y te devolvemos el pago completo.</p>
+    </details>
+    <details>
+      <summary>7. ¿Necesito saber catequesis para usarlo con mi hijo?</summary>
+      <p>No. El material está escrito para guiar a los dos: cada módulo explica el tema de forma sencilla y trae las preguntas listas para conversar. No necesitas formación previa, solo las ganas de acompañar a tu hijo.</p>
+    </details>
+    <details>
+      <summary>8. ¿La entrega es inmediata?</summary>
+      <p>Sí. El acceso llega a tu correo electrónico apenas se confirma el pago, para que puedas imprimir el primer módulo hoy mismo.</p>
+    </details>
+  </section>
+
+  <section class="cierre">
+    <p>El próximo domingo puede ser igual a todos los anteriores… o puede ser el primero en el que tu hijo sepa, en cada momento, qué está pasando y a Quién está encontrando.</p>
+    <a class="cta" href="https://pay.cakto.com.br/7z7f4io_1481841?sck=pagina-de-vendas">SÍ, QUIERO MI MISA VIVA POR US$ 9,90&nbsp;→</a>
+    <p class="bajo-cta"><em>Pago único. Acceso inmediato. Garantía de 7 días.</em></p>
+  </section>
+
+</main>
+
+<footer>
+  <p class="honesto">Este material es nuevo y preferimos que lo juzgues por su contenido y su garantía.</p>
+  <nav>
+    <a href="politica-de-privacidad.html">Política de privacidad</a> ·
+    <a href="terminos-de-uso.html">Términos de uso</a> ·
+    Soporte: <a href="mailto:atendimentoarqjoaojacome@gmail.com">atendimentoarqjoaojacome@gmail.com</a>
+  </nav>
+  <p>Mi Misa Viva — material digital en PDF</p>
+</footer>
+
+</body>
+</html>
