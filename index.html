@@ -63,6 +63,25 @@
   }
   .sub{font-size:18px;text-align:center;color:var(--tinta-suave);max-width:560px;margin:0 auto}
   .sub strong{color:var(--tinta)}
+  .capa-produto{max-width:340px;margin:28px auto 4px}
+  .capa-produto img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 28px rgba(35,37,45,.28)}
+  .galeria{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+  .galeria figure{margin:0}
+  .galeria img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--linea)}
+  .galeria figcaption{text-align:center;color:var(--tinta-suave);font-size:14px;margin-top:6px}
+  @media (min-width:720px){.galeria{grid-template-columns:1fr 1fr 1fr}}
+  .amostra{
+    background:var(--crema-2);border:2px dashed var(--dorado);border-radius:16px;
+    padding:24px 20px;text-align:center;margin-top:8px;
+  }
+  .amostra h2{margin-top:0}
+  .amostra p{max-width:520px;margin:0 auto}
+  .cta-amostra{
+    display:block;text-align:center;text-decoration:none;
+    background:var(--dorado);color:#fff;font-weight:700;font-size:16px;line-height:1.35;
+    padding:16px 14px;border-radius:12px;margin:20px auto 0;max-width:520px;
+    box-shadow:0 3px 10px rgba(138,109,59,.25);
+  }
   .dor p{font-size:17.5px}
   ul.aprendera{list-style:none}
   ul.aprendera li{
@@ -158,6 +177,10 @@
   <h1>Tu hijo va a Misa todos los domingos… pero no sabe lo que está pasando ahí dentro.</h1>
   <p class="sub"><strong>Mi Misa Viva</strong> es la guía paso a paso que explica la Misa a los niños de 5 a 12 años en su idioma: qué pasa en cada parte, qué responder, qué hacer — con una ficha imprimible para seguir la celebración con el lápiz en la mano.</p>
 
+  <figure class="capa-produto">
+    <img src="capa-ilustrada.jpg" alt="Portada ilustrada de Mi Misa Viva — La Misa paso a paso para niños" loading="lazy">
+  </figure>
+
   <section class="dor">
     <p>Llega el domingo. Tu hijo se sienta, mira el techo, mueve los pies, pregunta cuánto falta. Sale por la puerta y, si le preguntas qué pasó en la Misa, no sabe qué decirte.</p>
     <p>No es falta de fe. No es que "no le guste". Es que <strong>nadie le explicó la Misa paso a paso</strong>: qué significa lo que el sacerdote hace, por qué nos ponemos de pie o nos arrodillamos, qué está diciendo Jesús en cada momento.</p>
@@ -186,6 +209,28 @@
     <div class="modulo"><div class="numero">6</div><p><strong>Ritos finales y vivir el domingo.</strong> La bendición, el envío ("Pueden ir en paz") y el domingo en casa.</p></div>
     <div class="nota">
       <p><strong>Cada módulo trae su ficha imprimible propia</strong> — actividades, preguntas, verdadero o falso, dibujos para completar — y el <strong>guion padre/hijo</strong>: una pregunta antes de la Misa, una durante y una después. Un módulo por domingo: en seis semanas, tu hijo recorre la Misa entera.</p>
+    </div>
+    <div class="galeria">
+      <figure>
+        <img src="pagina-modulo1.jpg" alt="Ilustración del Módulo 1 — Antes de la Misa: la familia llega a la iglesia" loading="lazy">
+        <figcaption>Módulo 1 — Antes de la Misa</figcaption>
+      </figure>
+      <figure>
+        <img src="pagina-modulo4.jpg" alt="Ilustración del Módulo 4 — Liturgia Eucarística: la consagración" loading="lazy">
+        <figcaption>Módulo 4 — Liturgia Eucarística</figcaption>
+      </figure>
+      <figure>
+        <img src="pagina-colorir.jpg" alt="Página para colorear de Mi Misa Viva — la llegada a la iglesia y el agua bendita" loading="lazy">
+        <figcaption>Páginas para colorear en cada módulo</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="amostra">
+      <h2>¿Quieres verlo por dentro?</h2>
+      <p>Descarga gratis el <strong>Módulo 1 completo</strong>: la ilustración, la explicación paso a paso, la ficha imprimible y la página para colorear. Sin costo y sin registro.</p>
+      <a class="cta-amostra" href="https://drive.google.com/file/d/1jXFN3GJAMBvFTUPY-F5N9UoZlbsOSHCZ/view?usp=drivesdk">DESCARGAR GRATIS EL MÓDULO 1&nbsp;→</a>
     </div>
   </section>
 
