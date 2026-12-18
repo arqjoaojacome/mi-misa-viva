@@ -160,6 +160,22 @@
   footer nav{margin-bottom:10px}
   footer a{color:var(--tinta-suave)}
   .pendiente{background:#f7e3a1;color:#6b5410;padding:1px 6px;border-radius:4px;font-weight:600}
+  .barra-fixa{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
+    background:#fffdf8;border-top:1px solid var(--linea);
+    padding:10px 14px;align-items:center;justify-content:space-between;gap:12px;
+    box-shadow:0 -3px 14px rgba(43,39,33,.12);
+  }
+  .barra-fixa .bf-precio{font-family:Georgia,serif;font-weight:700;color:var(--vino);font-size:19px;line-height:1.1}
+  .barra-fixa .bf-precio small{display:block;font-family:inherit;font-weight:400;color:var(--tinta-suave);font-size:12px}
+  .barra-fixa a{
+    background:var(--vino);color:#fff;font-weight:700;font-size:15px;text-decoration:none;
+    padding:12px 18px;border-radius:10px;white-space:nowrap;
+  }
+  @media (max-width:719px){
+    .barra-fixa{display:flex}
+    body{padding-bottom:70px}
+  }
   @media (min-width:720px){
     body{font-size:18px}
     h1{font-size:40px}
@@ -179,8 +195,11 @@
   <p class="sub"><strong>Mi Misa Viva</strong> es la guía paso a paso que explica la Misa a los niños de 5 a 12 años en su idioma: qué pasa en cada parte, qué responder, qué hacer — con una ficha imprimible para seguir la celebración con el lápiz en la mano.</p>
 
   <figure class="capa-produto">
-    <img src="capa-ilustrada.jpg" alt="Portada ilustrada de Mi Misa Viva — La Misa paso a paso para niños" loading="lazy">
+    <img src="capa-ilustrada.jpg" alt="Portada ilustrada de Mi Misa Viva — La Misa paso a paso para niños" loading="eager" fetchpriority="high">
   </figure>
+
+  <a class="cta" href="https://pay.cakto.com.br/7z7f4io_1481841?sck=pagina-de-vendas">QUIERO LA GUÍA DE MI HIJO&nbsp;→</a>
+  <p class="bajo-cta">Hoy <strong>US$ 9,90</strong> (antes US$ 49,90) · Pago único · Garantía de 7 días</p>
 
   <section class="dor">
     <p>Llega el domingo. Tu hijo se sienta, mira el techo, mueve los pies, pregunta cuánto falta. Sale por la puerta y, si le preguntas qué pasó en la Misa, no sabe qué decirte.</p>
@@ -228,14 +247,6 @@
   </section>
 
   <section>
-    <div class="amostra">
-      <h2>¿Quieres verlo por dentro?</h2>
-      <p>Descarga gratis el <strong>Módulo 1 completo</strong>: la ilustración, la explicación paso a paso, la ficha imprimible y la página para colorear. Sin costo y sin registro.</p>
-      <a class="cta-amostra" href="https://drive.google.com/file/d/1jXFN3GJAMBvFTUPY-F5N9UoZlbsOSHCZ/view?usp=drivesdk">DESCARGAR GRATIS EL MÓDULO 1&nbsp;→</a>
-    </div>
-  </section>
-
-  <section>
     <h2>Los 4 presentes</h2>
     <p style="text-align:center;color:var(--tinta-suave);margin-top:-8px">Incluidos hoy, sin costo adicional</p>
     <div class="presente"><div class="numero">1</div><p><strong>Actividades imprimibles para el domingo</strong> <span class="valor">(valor US$ 9,90)</span> — sopa de letras de la Misa, laberinto de la iglesia, colorear y completar, dominó de las partes de la Misa.</p></div>
@@ -255,8 +266,16 @@
         <tr class="total"><td>Total</td><td class="precio">US$ 49,90</td></tr>
         <tr class="hoy"><td><strong>Hoy, pago único</strong></td><td class="precio">US$ 9,90</td></tr>
       </table>
-      <p class="detalle">Material digital en PDF, para imprimir en casa las veces que necesites. Acceso inmediato después del pago. Sin suscripción, sin pagos mensuales.</p>
+      <p class="detalle">Material digital en PDF, para imprimir en casa las veces que necesites. Acceso inmediato después del pago. Sin suscripción, sin pagos mensuales. Pueden aplicar impuestos locales según tu país.</p>
       <a class="cta" href="https://pay.cakto.com.br/7z7f4io_1481841?sck=pagina-de-vendas">QUIERO LA GUÍA DE MI HIJO&nbsp;→</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="amostra">
+      <h2>¿Quieres verlo por dentro?</h2>
+      <p>Descarga gratis el <strong>Módulo 1 completo</strong>: la ilustración, la explicación paso a paso, la ficha imprimible y la página para colorear. Sin costo y sin registro.</p>
+      <a class="cta-amostra" href="https://drive.google.com/file/d/1jXFN3GJAMBvFTUPY-F5N9UoZlbsOSHCZ/view?usp=drivesdk">DESCARGAR GRATIS EL MÓDULO 1&nbsp;→</a>
     </div>
   </section>
 
@@ -346,6 +365,11 @@
   }
 })();
 </script>
+
+<div class="barra-fixa">
+  <div class="bf-precio">US$ 9,90<small>hoy · pago único</small></div>
+  <a href="https://pay.cakto.com.br/7z7f4io_1481841?sck=pagina-de-vendas">QUIERO LA GUÍA&nbsp;→</a>
+</div>
 
 </body>
 </html>
